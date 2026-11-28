@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de prazos</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --texto: #1d1d1b; --suave: #5f5e5a; --borda: #dcdad4;
+    --verm: #b42318; --verm-bg: #fdecea; --amar: #8a5a00; --amar-bg: #fff4d6;
+    --verd: #1e6b3a; --verd-bg: #e6f4ea; --cinza-bg: #ecebe7; --foco: #2f5bd3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) {
+      --bg: #161615; --card: #22221f; --texto: #f0efea; --suave: #b5b3ab; --borda: #3a3935;
+      --verm: #ff8a80; --verm-bg: #3a1c1a; --amar: #ffd166; --amar-bg: #3a3018;
+      --verd: #7ddc9a; --verd-bg: #183323; --cinza-bg: #2c2b28; --foco: #8fb0ff;
+    }
+  }
+  :root[data-tema="escuro"] {
+    --bg: #161615; --card: #22221f; --texto: #f0efea; --suave: #b5b3ab; --borda: #3a3935;
+    --verm: #ff8a80; --verm-bg: #3a1c1a; --amar: #ffd166; --amar-bg: #3a3018;
+    --verd: #7ddc9a; --verd-bg: #183323; --cinza-bg: #2c2b28; --foco: #8fb0ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--texto);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; }
+  h1 { font-size: 1.5rem; margin: 0; }
+  .sub { color: var(--suave); margin: 2px 0 0; font-size: .9rem; }
+  button, input { font: inherit; color: inherit; }
+  button { background: var(--card); border: 1px solid var(--borda); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .aviso { margin: 16px 0; padding: 10px 14px; border: 1px solid var(--borda); border-left: 4px solid var(--amar);
+    background: var(--card); border-radius: 8px; font-size: .92rem; }
+  .contadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 16px 0; }
+  .cont { background: var(--card); border: 1px solid var(--borda); border-radius: 10px; padding: 10px 14px; }
+  .cont b { display: block; font-size: 1.6rem; line-height: 1.1; }
+  .cont span { color: var(--suave); font-size: .85rem; }
+  .cont.vermelha b { color: var(--verm); } .cont.amarela b { color: var(--amar); } .cont.verde b { color: var(--verd); }
+  .busca { width: 100%; max-width: 360px; padding: 8px 10px; border: 1px solid var(--borda); border-radius: 8px; background: var(--card); }
+  h2 { font-size: 1.1rem; margin: 28px 0 10px; display: flex; gap: 8px; align-items: center; }
+  .pill { display: inline-block; font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .pill.vermelha { background: var(--verm-bg); color: var(--verm); }
+  .pill.amarela { background: var(--amar-bg); color: var(--amar); }
+  .pill.verde { background: var(--verd-bg); color: var(--verd); }
+  .pill.neutra { background: var(--cinza-bg); color: var(--suave); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--borda); border-left: 6px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
+  .card.vermelha { border-left-color: var(--verm); } .card.amarela { border-left-color: var(--amar); } .card.verde { border-left-color: var(--verd); }
+  .card .data { font-size: 1.15rem; font-weight: 700; }
+  .card .falta { font-size: .9rem; font-weight: 600; }
+  .card.vermelha .falta { color: var(--verm); } .card.amarela .falta { color: var(--amar); } .card.verde .falta { color: var(--verd); }
+  .card dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: .88rem; }
+  .card dt { color: var(--suave); } .card dd { margin: 0; overflow-wrap: anywhere; }
+  .card .prov { margin-top: 8px; font-size: .92rem; }
+  .card .meta { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .vazio { background: var(--card); border: 1px dashed var(--borda); border-radius: 10px; padding: 24px; text-align: center; color: var(--suave); }
+  details { margin-top: 28px; } summary { cursor: pointer; font-weight: 600; }
+  footer { margin-top: 36px; color: var(--suave); font-size: .8rem; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; }
+    .busca, #tema { display: none; }
+    .card { break-inside: avoid; }
+    details { display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Painel de prazos</h1>
+      <p class="sub" id="escritorio">__ESCRITORIO__</p>
+      <p class="sub">Gerado em <span id="gerado">__GERADO_EM__</span> a partir de <code>04-escritorio/prazos.md</code>. Dias restantes calculados na data em que você abre o painel.</p>
+    </div>
+    <button id="tema" type="button" aria-label="Alternar tema claro ou escuro">Tema: automático</button>
+  </header>
+
+  <div class="aviso" role="note"><strong>[VERIFICAR NO SISTEMA]</strong> Toda data aqui é estimativa de apoio. O painel não substitui o sistema oficial do tribunal nem o controle de prazos do escritório. A responsabilidade continua do advogado.</div>
+
+  <section class="contadores" id="contadores" aria-label="Resumo"></section>
+  <input class="busca" id="busca" type="search" placeholder="Filtrar por processo, cliente ou ato" aria-label="Filtrar">
+  <div id="lista"></div>
+  <div id="cumpridos"></div>
+
+  <footer>Painel gerado pelo plugin Advogando com o Claude Code. Para atualizar, rode /triagem-publicacao e depois /painel-prazos.</footer>
+</main>
+
+<script type="application/json" id="dados">__DADOS_JSON__</script>
+<script type="application/json" id="feriados">__FERIADOS_JSON__</script>
+<script>
+(function () {
+  "use strict";
+  var raiz = document.documentElement;
+  var botaoTema = document.getElementById("tema");
+  var temas = ["automático", "claro", "escuro"];
+  function aplicarTema(t) {
+    if (t === "claro" || t === "escuro") { raiz.setAttribute("data-tema", t); } else { raiz.removeAttribute("data-tema"); t = "automático"; }
+    botaoTema.textContent = "Tema: " + t;
+    try { localStorage.setItem("painel-prazos-tema", t); } catch (e) {}
+  }
+  var salvo = "automático";
+  try { salvo = localStorage.getItem("painel-prazos-tema") || "automático"; } catch (e) {}
+  aplicarTema(salvo);
+  botaoTema.addEventListener("click", function () {
+    var atual = raiz.getAttribute("data-tema") || "automático";
+    aplicarTema(temas[(temas.indexOf(atual) + 1) % temas.length]);
+  });
+
+  var dados = [], feriados = {};
+  try { dados = JSON.parse(document.getElementById("dados").textContent); }
+  catch (e) {
+    document.getElementById("lista").innerHTML = '<div class="vazio">Este é o modelo do painel, ainda sem dados. Rode /painel-prazos na sede do escritório para gerar o painel a partir de 04-escritorio/prazos.md.</div>';
+    return;
+  }
+  try { JSON.parse(document.getElementById("feriados").textContent).forEach(function (d) { feriados[d] = true; }); } catch (e) {}
+
+  function semAcento(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function isoLocal(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function suspenso(d) { var m = d.getMonth() + 1, dia = d.getDate(); return (m === 12 && dia >= 20) || (m === 1 && dia <= 20); }
+  function util(d) { var w = d.getDay(); return w !== 0 && w !== 6 && !feriados[isoLocal(d)] && !suspenso(d); }
+  function lerData(txt) {
+    var m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(txt || "");
+    return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null;
+  }
+  var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+
+  function avaliar(p) {
+    var data = lerData(p.prazo);
+    var audiencia = /audiencia/.test(semAcento(p.ato + " " + p.prazo));
+    var r = { data: data, audiencia: audiencia, urg: null, rotulo: "", ordem: 9 };
+    if (!data) {
+      var u = semAcento(p.urgencia);
+      r.urg = /verm/.test(u) ? "vermelha" : /verd/.test(u) ? "verde" : "amarela";
+      r.rotulo = "Sem data: conferir no sistema"; r.ordem = 5; return r;
+    }
+    var corridos = Math.round((data - hoje) / 86400000);
+    if (corridos < 0) { r.urg = "vermelha"; r.rotulo = "Vencido há " + (-corridos) + (corridos === -1 ? " dia" : " dias"); r.ordem = 0; return r; }
+    var uteis = 0, d = new Date(hoje);
+    while (d < data) { d.setDate(d.getDate() + 1); if (util(d)) uteis++; }
+    if ((audiencia && corridos <= 7) || uteis <= 5) r.urg = "vermelha"; else if (uteis <= 15) r.urg = "amarela"; else r.urg = "verde";
+    if (corridos === 0) { r.rotulo = audiencia ? "Audiência hoje" : "Vence hoje"; r.ordem = 1; }
+    else if (audiencia) { r.rotulo = "Audiência em " + corridos + (corridos === 1 ? " dia" : " dias"); r.ordem = 2; }
+    else { r.rotulo = uteis === 1 ? "Falta 1 dia útil" : "Faltam " + uteis + " dias úteis"; r.ordem = 2; }
+    return r;
+  }
+
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function pill(cls, txt) { return el("span", "pill " + cls, txt); }
+
+  function cartao(p, r) {
+    var c = el("article", "card " + (r.urg || ""));
+    c.appendChild(el("div", "data", r.data ? p.prazo.replace(/\s*\[VERIFICAR NO SISTEMA\]\s*/i, "") : (p.prazo || "Sem data")));
+    c.appendChild(el("div", "falta", r.rotulo));
+    var dl = el("dl");
+    [["Processo", p.processo], ["Cliente", p.cliente], ["Ato", p.ato], ["Órgão", p.orgao], ["Publicação", p.publicacao]].forEach(function (par) {
+      if (!par[1]) return; dl.appendChild(el("dt", null, par[0])); dl.appendChild(el("dd", null, par[1]));
+    });
+    c.appendChild(dl);
+    if (p.providencia) c.appendChild(el("div", "prov", p.providencia));
+    var meta = el("div", "meta");
+    meta.appendChild(pill(r.urg || "neutra", r.urg ? r.urg.charAt(0).toUpperCase() + r.urg.slice(1) : "Sem urgência"));
+    meta.appendChild(pill("neutra", "Status: " + (p.status || "aberto")));
+    var orig = semAcento(p.urgencia);
+    if (r.urg && orig && orig.indexOf(r.urg.slice(0, 4)) !== 0) meta.appendChild(pill("neutra", "Na triagem: " + p.urgencia));
+    meta.appendChild(pill("neutra", "[VERIFICAR NO SISTEMA]"));
+    c.appendChild(meta);
+    return c;
+  }
+
+  var abertos = [], cumpridos = [];
+  dados.forEach(function (p) {
+    var st = semAcento(p.status);
+    (/cumprid|encerrad|arquivad/.test(st) ? cumpridos : abertos).push({ p: p, r: avaliar(p) });
+  });
+  var pesoUrg = { vermelha: 0, amarela: 1, verde: 2 };
+  abertos.sort(function (a, b) {
+    var u = pesoUrg[a.r.urg] - pesoUrg[b.r.urg]; if (u) return u;
+    var o = a.r.ordem - b.r.ordem; if (o) return o;
+    if (a.r.data && b.r.data) return a.r.data - b.r.data;
+    return a.r.data ? -1 : b.r.data ? 1 : 0;
+  });
+
+  var cont = document.getElementById("contadores");
+  function contador(cls, n, txt) { var d = el("div", "cont " + cls); d.appendChild(el("b", null, String(n))); d.appendChild(el("span", null, txt)); cont.appendChild(d); }
+  var n = { vencido: 0, vermelha: 0, amarela: 0, verde: 0 };
+  abertos.forEach(function (x) { n[x.r.urg]++; if (x.r.ordem === 0) n.vencido++; });
+  contador("vermelha", n.vencido, "vencidos");
+  contador("vermelha", n.vermelha, "vermelhos (inclui vencidos)");
+  contador("amarela", n.amarela, "amarelos");
+  contador("verde", n.verde, "verdes");
+  contador("", cumpridos.length, "cumpridos");
+
+  var lista = document.getElementById("lista");
+  function render(filtro) {
+    lista.innerHTML = "";
+    var f = semAcento(filtro);
+    var vis = abertos.filter(function (x) { return !f || semAcento([x.p.processo, x.p.cliente, x.p.ato, x.p.orgao, x.p.providencia].join(" ")).indexOf(f) >= 0; });
+    if (!abertos.length) {
+      lista.appendChild(el("div", "vazio", "Nenhum prazo em aberto em 04-escritorio/prazos.md. Rode /triagem-publicacao com uma publicação e depois /painel-prazos para atualizar este painel."));
+      return;
+    }
+    if (!vis.length) { lista.appendChild(el("div", "vazio", "Nenhum prazo corresponde ao filtro.")); return; }
+    [["vermelha", "Vermelho"], ["amarela", "Amarelo"], ["verde", "Verde"]].forEach(function (g) {
+      var itens = vis.filter(function (x) { return x.r.urg === g[0]; });
+      if (!itens.length) return;
+      var h = el("h2"); h.appendChild(pill(g[0], g[1])); h.appendChild(document.createTextNode(itens.length + (itens.length === 1 ? " prazo" : " prazos")));
+      lista.appendChild(h);
+      var grade = el("div", "grade");
+      itens.forEach(function (x) { grade.appendChild(cartao(x.p, x.r)); });
+      lista.appendChild(grade);
+    });
+  }
+  render("");
+  document.getElementById("busca").addEventListener("input", function (e) { render(e.target.value); });
+
+  if (cumpridos.length) {
+    var det = el("details"); det.appendChild(el("summary", null, "Cumpridos (" + cumpridos.length + ")"));
+    var g2 = el("div", "grade");
+    cumpridos.forEach(function (x) { var c = cartao(x.p, { data: x.r.data, urg: null, rotulo: "Cumprido" }); g2.appendChild(c); });
+    det.appendChild(g2); document.getElementById("cumpridos").appendChild(det);
+  }
+})();
+</script>
+</body>
+</html>
