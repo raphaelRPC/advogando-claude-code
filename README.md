@@ -17,7 +17,7 @@ São dois caminhos, e você escolhe um. As habilidades são as mesmas.
 |---|---|---|
 | De onde vem | Repositório do curso no GitHub | Arquivo baixado da área de alunos |
 | Atualização | Automática, depois que você liga uma vez | Manual: você baixa a nova versão |
-| Indicado para | Quem quer receber as atualizações sem pensar nisso | Quem prefere controlar quando muda, ou não consegue acessar o GitHub na rede do escritório |
+| Indicado para | Quem quer receber as atualizações sem pensar nisso | Quem prefere instalar pelo app, sem digitar comando, ou não consegue acessar o GitHub na rede do escritório |
 
 **Quer atualização automática? Use o caminho 1, GitHub.**
 
@@ -25,19 +25,21 @@ Abra o Claude Code (no app desktop, aba Code; no terminal, digite `claude`) e si
 
 ## Caminho 1: GitHub
 
-**1. Adicionar a estante (marketplace)**
+**1. Instalar com um comando**
+
+Na caixa de pedidos do Claude Code, digite:
+```
+/plugin install advogando-claude-code --marketplace raphaelRPC/advogando-claude-code
+```
+O repositório é público: não precisa de conta no GitHub. O comando adiciona a estante (marketplace) e instala o plugin de uma vez.
+
+Se a sua versão do Claude Code não aceitar o comando acima, use os dois comandos separados:
 ```
 /plugin marketplace add raphaelRPC/advogando-claude-code
-```
-O repositório é público: não precisa de conta no GitHub.
-
-**2. Instalar o plugin**
-```
 /plugin install advogando-claude-code@advogando-claude-code
 ```
-O primeiro nome é o plugin; o segundo, depois do `@`, é a estante de onde ele vem. Aqui os dois têm o mesmo nome.
 
-**3. Ligar a atualização automática, uma vez só**
+**2. Ligar a atualização automática, uma vez só**
 
 Em marketplace de terceiros, ela vem desligada, e este é um deles.
 
@@ -45,32 +47,23 @@ Em marketplace de terceiros, ela vem desligada, e este é um deles.
 2. Selecione `advogando-claude-code`.
 3. Selecione **Enable auto-update**.
 
-**4. Recarregar**
+**3. Recarregar**
 
 Digite `/reload-plugins`. Se não funcionar, feche e abra o Claude Code.
 
 ## Caminho 2: zip
 
-**1. Baixar e descompactar**
+**1. Baixar o zip, sem descompactar**
 
-Baixe `advogando-claude-code-[versão].zip` na área de alunos (Módulo 0, aula "Instalando o plugin do curso e o kit") e descompacte. Coloque a pasta `plugin` num lugar fixo, como Documentos, fora de Downloads, porque a atualização usa o mesmo lugar.
+Baixe `advogando-claude-code-plugin-[versão].zip` na área de alunos (Módulo 0, aula "Instalando o plugin do curso e o kit"). Deixe o arquivo como veio: o app lê o zip fechado.
 
-**2. Adicionar a estante (marketplace), apontando para a pasta**
-```
-/plugin marketplace add ~/Documents/plugin
-```
-No Windows, algo como `C:\Users\SeuNome\Documents\plugin`.
+**2. Fazer o upload no app do Claude**
 
-A pasta certa é a que tem este README dentro.
+No app do Claude, clique em **Plugins**, na barra da esquerda. Depois clique em **Adicionar**, no canto de cima, e em **Fazer upload de plugin**. Selecione o zip e clique em **Fazer upload**. O app avisa para só subir plugins em que você confia: este é o do curso.
 
-**3. Instalar o plugin**
-```
-/plugin install advogando-claude-code@advogando-claude-code
-```
+**3. Recarregar**
 
-**4. Recarregar**
-
-Digite `/reload-plugins`. Se não funcionar, feche e abra o Claude Code.
+Abra uma sessão nova no Claude Code (aba Code). Se a habilidade não aparecer, feche e abra o app.
 
 ## Como saber que deu certo
 
@@ -94,16 +87,7 @@ claude plugin update advogando-claude-code@advogando-claude-code
 ```
 O comando `claude plugin marketplace update` só renova a lista do marketplace e deixa o plugin instalado na versão em que está.
 
-**Caminho 2, zip.** A atualização é baixar a nova versão:
-
-1. Baixe o zip novo na área de alunos e descompacte.
-2. Troque a pasta `plugin` antiga pela nova, no mesmo lugar e com o mesmo nome.
-3. No terminal, fora do Claude Code, rode os dois comandos:
-```
-claude plugin marketplace update advogando-claude-code
-claude plugin update advogando-claude-code@advogando-claude-code
-```
-4. Digite `/reload-plugins` na sessão aberta.
+**Caminho 2, zip.** A atualização é baixar o zip da versão nova na área de alunos e fazer o upload de novo, como na instalação. As suas pastas e arquivos da sede não mudam.
 
 **Verifique a versão.** No terminal, fora do Claude Code:
 ```
@@ -124,9 +108,9 @@ Desinstalar remove as habilidades. Seus arquivos na sede (clientes, prazos, mode
 
 | O que aparece | O que fazer |
 |---|---|
-| "marketplace not found" ou caminho inválido (zip) | O caminho precisa apontar para a pasta que contém `.claude-plugin/marketplace.json`, a mesma deste README. No Windows, "Extrair tudo" pode criar uma pasta por fora: entre nela e use a pasta `plugin` |
+| "Plugin failed validation" no upload (zip) | Suba o zip `advogando-claude-code-plugin-[versão].zip` como veio da área de alunos, sem descompactar. O zip do kit (`kit-escritorio-modelo.zip`) não é plugin: ele é descompactado em Documentos |
 | Erro ao adicionar o marketplace (GitHub) | Confira o endereço `raphaelRPC/advogando-claude-code`, sem espaço no fim. Se a rede do escritório bloquear o GitHub, use o zip |
-| A versão não muda (zip) | Confira se trocou a pasta no mesmo lugar e rode de novo os dois comandos de atualização |
+| A versão não muda (zip) | Confira se subiu o zip novo. Depois, feche e abra o app |
 | O plugin instalou, mas `/ficha-cliente` não aparece | Feche e abra o Claude Code. Confira em `/plugin` se ele está ativado |
 | A habilidade diz que falta uma pasta | O Claude Code não foi aberto na sede. Abra na pasta do kit, ou aceite a oferta de criar a pasta |
 
