@@ -25,21 +25,29 @@ Abra o Claude Code (no app desktop, aba Code; no terminal, digite `claude`) e si
 
 ## Caminho 1: GitHub
 
-**1. Instalar com um comando**
+**1. Pelo app do Claude, sem comando (recomendado)**
+
+1. No app do Claude, no modo de conversa (o balão, no alto à esquerda), clique em **Plugins**, na barra da esquerda.
+2. Clique em **Adicionar** e depois em **Adicionar marketplace**.
+3. Escolha **Adicionar de um repositório**.
+4. No campo URL, cole `https://github.com/raphaelRPC/advogando-claude-code` e clique em **Sincronizar**.
+5. No plugin **Advogando claude code**, clique em **Adicionar a este computador**.
+
+O repositório é público: não precisa de conta no GitHub. A mesma tela abre pelo navegador, em claude.ai/plugins.
+
+**Ou pelo comando, no Claude Code**
 
 Na caixa de pedidos do Claude Code, digite:
 ```
 /plugin install advogando-claude-code --marketplace raphaelRPC/advogando-claude-code
 ```
-O repositório é público: não precisa de conta no GitHub. O comando adiciona a estante (marketplace) e instala o plugin de uma vez.
-
 Se a sua versão do Claude Code não aceitar o comando acima, use os dois comandos separados:
 ```
 /plugin marketplace add raphaelRPC/advogando-claude-code
 /plugin install advogando-claude-code@advogando-claude-code
 ```
 
-**2. Ligar a atualização automática, uma vez só**
+**2. Ligar a atualização automática, uma vez só (pelo comando)**
 
 Em marketplace de terceiros, ela vem desligada, e este é um deles.
 
