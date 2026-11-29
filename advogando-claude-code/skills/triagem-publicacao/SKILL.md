@@ -114,6 +114,10 @@ Pela situação de hoje:
 
 Se o cliente foi localizado: salve o texto integral em `01-clientes/<cliente>/comunicacoes/AAAA-MM-DD-publicacao-<ato>.md` (data da publicação; ato curto, sem acento, ex.: `despacho`). Se o arquivo já existir, acrescente `-2`. Acrescente uma linha no Histórico da `ficha.md`.
 
+Se a pasta do cliente tiver `processos/<numero>-*/` para esse processo (estrutura do Módulo 4):
+- Acrescente no fim do `andamento.md` do processo uma linha com a data da publicação, o ato, a providência, a data-limite estimada com `[VERIFICAR NO SISTEMA]` e o status `pendente`. Não apague nem reescreva linhas antigas.
+- Se a `capa.md` tiver o campo "Próximo ato" e a publicação mudar o próximo ato, mostre a mudança e só atualize com o OK.
+
 ## Buscar no DJEN
 
 Quando o advogado pedir para buscar as publicações dele:
@@ -137,5 +141,5 @@ A consulta é pública e só lê. Não dá ciência, não protocola, não altera
 Termine com:
 1. Uma tabela de todas as publicações triadas, ordenada por urgência (vermelha primeiro) e, dentro da cor, pela data mais próxima: data-limite, processo, cliente, ato, providência, urgência.
 2. Os avisos: processo não localizado na base, prazo não indicado, regra especial, feriados do foro não cadastrados.
-3. Os caminhos salvos: `04-escritorio/prazos.md` e cada `comunicacoes/...` criado.
+3. Os caminhos salvos: `04-escritorio/prazos.md`, cada `comunicacoes/...` criado e cada `andamento.md` atualizado.
 4. Próximos passos: "conferir cada data no sistema e mudar o status para conferido", "rodar `/painel-prazos` para atualizar o painel", "cadastrar o processo na ficha do cliente não localizado ou rodar `/ficha-cliente`".

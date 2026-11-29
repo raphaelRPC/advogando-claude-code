@@ -1,6 +1,6 @@
 # Plugin Advogando com o Claude Code
 
-Treze habilidades para o escritório de advocacia trabalhar dentro da sede. Cada uma é um procedimento padrão: você escreve uma vez, e ela segue o mesmo roteiro em cada uso. Quem confere o resultado é você. O plugin acompanha o curso Advogando com o Claude Code, de Raphael Cardoso, e funciona sobre a estrutura do kit do escritório-modelo.
+Catorze habilidades para o escritório de advocacia trabalhar dentro da sede. Cada uma é um procedimento padrão: você escreve uma vez, e ela segue o mesmo roteiro em cada uso. Quem confere o resultado é você. O plugin acompanha o curso Advogando com o Claude Code, de Raphael Cardoso, e funciona sobre a estrutura do kit do escritório-modelo.
 
 ## As habilidades
 
@@ -10,6 +10,7 @@ Treze habilidades para o escritório de advocacia trabalhar dentro da sede. Cada
 | `/base-conhecimento` | Mapeia o acervo, cataloga a caixa de entrada, monta o perfil e o endereçamento do escritório, transforma peça em modelo e testa a base. Propõe, e só move com o seu OK | Ao organizar a base, toda sexta para esvaziar a caixa de entrada, e quando uma peça merece virar modelo | 2 |
 | `/extrair-padrao-redacao` | Lê os modelos de `02-modelos/` e escreve `04-escritorio/padroes-de-redacao.md` | Quando colocar modelos novos, ou se as minutas não tiverem a cara da casa | 2 |
 | `/nova-tese` | Cria uma tese em `03-base-conhecimento/teses/` com fundamentos e post-it `[VERIFICAR]` | Quando um argumento merece ficar guardado | 2 |
+| `/organizar` | A porta de entrada: você arrasta o arquivo (autos, publicação, e-mail, transcrição, documento) e ela guarda no lugar certo, cria as pastas e escreve capa, andamento e ficha | Chegou qualquer coisa | 4 |
 | `/ficha-cliente` | Transforma e-mail, mensagem ou resumo de ligação em ficha e cria a pasta do cliente | Chegou um cliente novo | 3 |
 | `/analise-documentos` | Lê os documentos do cliente, faz uma análise por documento e a visão geral cruzada | Os documentos chegaram | 4 |
 | `/minuta-peca` | Redige a minuta no padrão da casa, com `[VERIFICAR]` em toda citação | Hora de redigir | 4 |

@@ -1,5 +1,15 @@
 # Changelog · advogando-claude-code
 
+## [1.2.0] · 29/11/2026
+
+### Novo
+- `organizar`: a porta de entrada da sede. O advogado arrasta o arquivo (autos, publicação, e-mail, transcrição, documento, contrato) e a habilidade descobre o que é e de quem é, cria as pastas que faltam a partir dos modelos que vêm com ela (`assets/modelos/`), guarda tudo com o nome no padrão e escreve capa, andamento, ficha e folha da consulta. Um OK só para o plano inteiro. O advogado não preenche arquivo.
+- `ficha-cliente`: reconhece o modelo de cliente novo (com `processos/` e `consultas/`) e instala o modelo do plugin se a sede não tiver.
+
+Triagem ligada à pasta do processo (Módulo 4).
+
+- `triagem-publicacao`: quando a pasta do cliente tem `processos/<numero>-*/`, a triagem também acrescenta a linha no `andamento.md` do processo e, se o próximo ato mudar, propõe atualizar a `capa.md` com o OK do advogado.
+
 ## [1.1.0] · 07/11/2026
 
 Base de conhecimento dentro da sede.

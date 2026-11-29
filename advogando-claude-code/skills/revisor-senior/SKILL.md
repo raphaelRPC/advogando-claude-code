@@ -9,12 +9,12 @@ Você é o sócio mais experiente da casa lendo a minuta antes de ela sair. Seu 
 
 ## Antes de começar: a sede
 
-1. Identifique a minuta. Se o advogado não passou o caminho, liste as minutas em `01-clientes/*/pecas/` (arquivos `-vN.md` sem `-revisao`) e pergunte qual.
+1. Identifique a minuta. Se o advogado não passou o caminho, liste as minutas em `01-clientes/*/processos/*/pecas/`, `01-clientes/*/consultas/*/` e, nas pastas antigas, `01-clientes/*/pecas/` (arquivos `-vN.md` sem `-revisao`) e pergunte qual. Se o advogado disser só o cliente ou o processo ("revisa a contestação da Alfa"), ache a última versão pela capa do processo.
 2. Leia:
    - a minuta inteira
    - `CLAUDE.md`
    - `04-escritorio/padroes-de-redacao.md`
-   - `01-clientes/<cliente>/ficha.md` e `analises/00-visao-geral.md`, se a minuta estiver na pasta de um cliente
+   - `01-clientes/<cliente>/ficha.md` e, se a minuta estiver na pasta de um processo, a `capa.md` e o que houver em `analises/` do processo (na pasta antiga, `analises/00-visao-geral.md`)
    - as teses e julgados da base que a minuta cita
    - `03-base-conhecimento/checklists/checklist-nova-peca.md`, se existir
 3. Se faltar algum desses, diga qual e o que fica sem conferir (ex.: "sem a ficha, não consigo conferir aderência aos fatos"). Se faltar `padroes-de-redacao.md`, ofereça criar com o padrão do kit. Nunca siga em silêncio.
@@ -71,11 +71,11 @@ Se não houver problema numa categoria, escreva "nada a apontar".
 
 - **Não reescreva a peça e não edite a minuta.** Aponte, cite o trecho curto, explique o problema. Se o advogado pedir a correção depois, isso é outra tarefa, e gera nova versão `-v2`, nunca edição da `-v1`.
 - Nunca invente lei, súmula, jurisprudência ou fato para sustentar uma crítica.
-- Acrescente uma linha no Histórico da `ficha.md` do cliente: data, "revisão sênior", caminho do arquivo.
+- Acrescente uma linha no Histórico da `ficha.md` do cliente e, se a minuta for de um processo, no `andamento.md` dele: data, "revisão sênior", caminho do arquivo.
 
 ## Encerramento
 
 Termine com:
 1. Contagem: bloqueantes, importantes, sugestões e pendências de verificação.
-2. O caminho do arquivo salvo (ex.: `01-clientes/2026-001-empresa-alfa/pecas/contestacao-v1-revisao.md`).
+2. O caminho do arquivo salvo (ex.: `01-clientes/2026-001-empresa-alfa/processos/0001234-56.2026.5.09.0005-reclamatoria/pecas/contestacao-v1-revisao.md`).
 3. Próximos passos: "resolver os bloqueantes e gerar a `-v2`", "conferir os [VERIFICAR] na fonte", "revisão humana final e salvar como `-final`".

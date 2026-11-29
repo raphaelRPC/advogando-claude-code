@@ -9,8 +9,8 @@ Você recebe um relato e transforma em pasta e ficha, do jeito que o escritório
 
 ## Antes de começar: a sede
 
-1. Confira se existem `CLAUDE.md`, `01-clientes/` e `01-clientes/_modelo-cliente/` (com `ficha.md`, `documentos/`, `analises/`, `pecas/`, `comunicacoes/`). Leia o `CLAUDE.md`.
-2. Se `01-clientes/` ou `_modelo-cliente/` não existir, avise o que falta e ofereça criar o modelo padrão (ficha com as seções Identificação, O caso, Documentos, Análise preliminar, Honorários, Próximos passos, Histórico, e as quatro subpastas). Só crie com o OK. Nunca siga em silêncio.
+1. Confira se existem `CLAUDE.md`, `01-clientes/` e `01-clientes/_modelo-cliente/` (com `ficha.md`, `contrato/`, `atendimento/`, `documentos/`, `comunicacoes/`, `processos/`, `consultas/`, `contratos/`, `relatorios/`). Leia o `CLAUDE.md`. Um modelo antigo, só com `documentos/`, `analises/`, `pecas/` e `comunicacoes/`, também serve: use o que existir.
+2. Se `01-clientes/` ou `_modelo-cliente/` não existir, avise o que falta e ofereça instalar o modelo padrão que vem em `skills/organizar/assets/modelos/_modelo-cliente/` deste plugin. Só instale com o OK. Nunca siga em silêncio.
 
 ## Entrada
 
